@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>華語教學數位工具箱 | 去世貿展覽館</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --accent: #059669;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+        body { background-color: var(--bg); color: var(--text); line-height: 1.6; }
+        header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            color: white;
+            padding: 3.5rem 1.5rem;
+            text-align: center;
+        }
+        header h1 { font-size: 2.2rem; margin-bottom: 0.5rem; letter-spacing: 1px; }
+        header p { font-size: 1.1rem; opacity: 0.9; max-width: 700px; margin: 0 auto; }
+        .badge-lesson {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 0.3rem 1rem;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+        main { max-width: 1100px; margin: 2.5rem auto; padding: 0 1.5rem; }
+        .section-title {
+            font-size: 1.4rem;
+            margin: 2rem 0 1.2rem;
+            padding-left: 0.8rem;
+            border-left: 5px solid var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .section-title.advanced { border-left-color: var(--accent); }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03);
+            border: 1px solid #e2e8f0;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 20px -5px rgba(0,0,0,0.1);
+        }
+        .card-num {
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-transform: uppercase;
+            margin-bottom: 0.4rem;
+        }
+        .card.adv .card-num { color: var(--accent); }
+        .card h3 { font-size: 1.25rem; margin-bottom: 0.6rem; }
+        .card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.5rem; }
+        .btn {
+            display: inline-block;
+            text-align: center;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            padding: 0.65rem 1.2rem;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+        .btn:hover { background: var(--primary-dark); }
+        .card.adv .btn { background: var(--accent); }
+        .card.adv .btn:hover { background: #047857; }
+        footer {
+            text-align: center;
+            padding: 2.5rem 1rem;
+            color: var(--muted);
+            font-size: 0.9rem;
+            border-top: 1px solid #e2e8f0;
+            margin-top: 4rem;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>華語文數位教學輔助工具集</h1>
+    <p>結合生成式 AI 提示詞工程與互動式教學設計，減輕教師備課負擔並解決 L2 學習痛點</p>
+    <div class="badge-lesson">示範課文：《去世貿展覽館》｜目標生詞 12 個｜核心語法 3 項</div>
+</header>
+
+<main>
+    <h2 class="section-title">基礎必備 5 項工具（課堂教學核心）</h2>
+    <div class="grid">
+        <div class="card">
+            <div>
+                <div class="card-num">Tool 01</div>
+                <h3>生詞簡報製作提示詞生成器</h3>
+                <p>自動整合拼音、詞性、英譯、搭配詞與情境例句，一鍵產出適合 Gamma / Canva / ChatGPT 的教學簡報提示詞。</p>
+            </div>
+            <a href="tool1_vocab_prompt.html" class="btn">開啟工具 →</a>
+        </div>
+
+        <div class="card">
+            <div>
+                <div class="card-num">Tool 02</div>
+                <h3>語法點簡報製作提示詞生成器</h3>
+                <p>針對「一點也不…」、「還是…吧！」、「動詞+一點」設計情境導入、句型結構與對比練習簡報提示詞。</p>
+            </div>
+            <a href="tool2_grammar_prompt.html" class="btn">開啟工具 →</a>
+        </div>
+
+        <div class="card">
+            <div>
+                <div class="card-num">Tool 03</div>
+                <h3>生詞示意表徵圖／影片生成器</h3>
+                <p>將抽象詞彙（如「對面、換車、班次、趕快」）轉化為視覺提示詞，支援 Midjourney 繪圖與 Sora/Runway 影片腳本。</p>
+            </div>
+            <a href="tool3_visual_prompt.html" class="btn">開啟工具 →</a>
+        </div>
+
+        <div class="card">
+            <div>
+                <div class="card-num">Tool 04</div>
+                <h3>教材比對資料庫（TBCL 等級分析）</h3>
+                <p>即時分析課文詞彙的臺灣華語文能力基準（TBCL）等級分布，並提供國教院華語文語料庫一鍵查詢連結。</p>
+            </div>
+            <a href="tool4_corpus_checker.html" class="btn">開啟工具 →</a>
+        </div>
+
+        <div class="card">
+            <div>
+                <div class="card-num">Tool 05</div>
+                <h3>Information Gap 資訊差工作單生成器</h3>
+                <p>自動將交通路線與時刻表拆分為 Student A 與 Student B 兩份互補任務單，促進課堂真實溝通互動。</p>
+            </div>
+            <a href="tool5_info_gap.html" class="btn">開啟工具 →</a>
+        </div>
+    </div>
+
+    <h2 class="section-title advanced">進階決勝 2 項工具（針對 L2 學習痛點自主發想）</h2>
+    <div class="grid">
+        <div class="card adv">
+            <div>
+                <div class="card-num">Tool 06｜痛點解決：聽與說（語調與變調）</div>
+                <h3>華語語流音變與句調視覺化教練</h3>
+                <p>針對「一點也不（一的變調）」、「別急，走慢一點」等高頻連讀，自動標註變調規則、輕重音節拍與語氣曲線，並支援語音朗讀。</p>
+            </div>
+            <a href="tool6_tone_rhythm.html" class="btn">開啟工具 →</a>
+        </div>
+
+        <div class="card adv">
+            <div>
+                <div class="card-num">Tool 07｜痛點解決：讀與寫（漢字部件與辨析）</div>
+                <h3>漢字部件拆解與易混淆字辨析卡</h3>
+                <p>針對非漢字圈學生常寫錯的本課生字（班/斑、換/喚、急/穩、展/屋），自動生成部件記憶口訣與形近字辨析測驗。</p>
+            </div>
+            <a href="tool7_character_deconstructor.html" class="btn">開啟工具 →</a>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>華語文教學科技課程作業 ｜ GitHub Pages 互動作品集</p>
+</footer>
+
+</body>
+</html>
