@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tool 3: 生詞示意表徵圖／影片生成器</title>
+    <style>
+        body { font-family: "Noto Sans TC", sans-serif; background: #f1f5f9; color: #1e293b; margin: 0; padding: 20px; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        .top-nav { margin-bottom: 20px; }
+        .top-nav a { color: #2563eb; text-decoration: none; font-weight: bold; }
+        h1 { color: #1e3a8a; margin-bottom: 8px; }
+        .desc { color: #64748b; margin-bottom: 24px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
+        @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+        label { display: block; font-weight: bold; margin-bottom: 6px; }
+        select, input { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; }
+        .card-result {
+            background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 18px; margin-top: 18px;
+        }
+        .card-result h3 { margin-top: 0; color: #0f172a; display: flex; justify-content: space-between; align-items: center; }
+        .prompt-text {
+            background: #1e293b; color: #38bdf8; padding: 14px; border-radius: 6px; font-family: monospace; line-height: 1.5; margin-top: 8px;
+        }
+        .video-text { color: #34d399; }
+        button {
+            background: #2563eb; color: white; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 0.85rem;
+        }
+        button:hover { background: #1d4ed8; }
+        .teaching-tip { margin-top: 10px; font-size: 0.92rem; color: #475569; background: #fef3c7; padding: 10px; border-radius: 6px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="top-nav"><a href="index.html">← 返回工具箱首頁</a></div>
+    <h1>Tool 03｜生詞示意表徵圖／影片生成器</h1>
+    <p class="desc">將容易產生歧義的空間與動作生詞，轉化為「無文字干擾、一眼看懂」的 AI 繪圖與短片生成指令。</p>
+
+    <div class="grid-2">
+        <div>
+            <label>1. 選擇要視覺化的本課生詞</label>
+            <select id="wordSelect" onchange="generateVisuals()">
+                <option value="對面">對面 (opposite / across the street)</option>
+                <option value="換車">換車 (transfer trains/buses)</option>
+                <option value="直接">直接 (directly / without transfer)</option>
+                <option value="班次">班次 (frequency of transit / schedule)</option>
+                <option value="趕快">趕快 (hurry up / quickly)</option>
+                <option value="一點也不">一點也不（強烈否定對比圖）</option>
+            </select>
+        </div>
+        <div>
+            <label>2. 選擇視覺風格</label>
+            <select id="artStyle" onchange="generateVisuals()">
+                <option value="flat vector educational illustration, clean lines, warm colors, textbook style">扁平向量教科書插畫風（最清晰）</option>
+                <option value="3D isometric diorama style, soft studio lighting, miniature Taipei city">3D 微縮城市模型風（適合交通路線）</option>
+                <option value="realistic photography, Taipei street scene, bright daylight">台北街景寫實攝影風</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="card-result">
+        <h3>
+            <span>🖼️ 靜態示意表徵圖提示詞（Midjourney / DALL-E 3 / Bing）</span>
+            <button onclick="copyById('imgPrompt')">複製圖片提示詞</button>
+        </h3>
+        <div class="prompt-text" id="imgPrompt"></div>
+        <div class="teaching-tip" id="pedagogyNote"></div>
+    </div>
+
+    <div class="card-result">
+        <h3>
+            <span>🎬 動態教學短片腳本提示詞（Sora / Runway Gen-3 / Kling）</span>
+            <button onclick="copyById('vidPrompt')">複製影片提示詞</button>
+        </h3>
+        <div class="prompt-text video-text" id="vidPrompt"></div>
+    </div>
+</div>
+
+<script>
+    const visualPresets = {
+        "對面": {
+            img: "A clear top-down angled view of a Taipei city avenue with a crosswalk in the middle. On the left side of the street, a young woman stands next to a coffee shop, pointing straight across the road to a bus stop shelter directly opposite her on the right side. Clear spatial relationship, no text, no letters",
+            vid: "5-second educational animation: Camera starts behind a young woman standing outside a convenience store in Taipei, looking across a two-lane street. A glowing dashed arrow animates across the zebra crossing pointing directly to the MRT entrance on the opposite side of the road. Smooth camera pan, clean modern animation.",
+            tip: "💡 教學表徵重點：必須同時出現「參照物（如咖啡店）」與「目標物（如公車站）」，中間隔著馬路，學生才能瞬間理解「A 在 B 的對面」。"
+        },
+        "換車": {
+            img: "A split-panel educational diagram: Left panel shows a passenger riding a blue metro train arriving at a station; Right panel shows the same passenger walking across a platform to board a red metro train line. Clear directional arrows, Taipei MRT style, no text",
+            vid: "6-second smooth animation: A commuter exits a blue subway train at a busy station, follows floor directional arrows up an escalator, and steps onto a red subway train on another platform. Clear visual storytelling for language learning.",
+            tip: "💡 教學表徵重點：用「不同顏色的列車（如藍線換紅線）」視覺化呈現從 A 車到 B 車的轉換過程，避免與「下車」混淆。"
+        },
+        "直接": {
+            img: "A simple visual comparison map: Top route shows a straight green arrow from a house icon directly to a modern exhibition center icon with zero stops. Bottom route shows a gray zigzag path with multiple transfer stops crossed out with a red X. Clean educational graphic, no text",
+            vid: "5-second motion graphic: A bus drives smoothly along a straight avenue from a neighborhood straight to the Taipei World Trade Center building without stopping or turning, highlighted by a bright green continuous line.",
+            tip: "💡 教學表徵重點：透過「一條直線直達」與「繞路轉乘打叉」的對比，讓學生無需翻譯就能掌握「直接去」的語意。"
+        },
+        "班次": {
+            img: "An educational visual showing a digital bus arrival board and a queue of four metro trains arriving one after another at short 3-minute intervals on a track, symbolizing high frequency transit. Clean illustration, no words",
+            vid: "5-second time-lapse style animation: At a bright Taipei MRT platform, trains arrive and depart frequently every few seconds while a wall clock spins quickly, showing frequent train intervals.",
+            tip: "💡 教學表徵重點：抽象名詞「班次」需透過「同一路線多輛車連續進站」與「時間間隔」來具象化。"
+        },
+        "趕快": {
+            img: "A young Asian college student looking at a wristwatch with a surprised expression, running briskly toward an MRT station entrance with motion lines behind him, morning sunlight, no text",
+            vid: "4-second dynamic shot: A student checks her watch, realizes she is almost late, and quickly jogs toward a closing subway door with energetic movement.",
+            tip: "💡 教學表徵重點：加入「看手錶」的動作線索，區分單純的「跑步（運動）」與帶有時間緊迫感的「趕快走」。"
+        },
+        "一點也不": {
+            img: "Split screen contrast: Left side shows a person sweating under a giant heavy tangled maze (representing 'very troublesome'); Right side shows the same person smiling relaxedly sipping tea on a fast smooth train (representing 'not troublesome at all'). No text",
+            vid: "5-second contrast transition: A character looks worried imagining a complicated bus route, then snaps fingers and transitions to a bright, effortless 5-minute metro ride, smiling and giving a thumbs-up.",
+            tip: "💡 教學表徵重點：用誇張的表情與畫面對比（極度繁瑣 vs. 輕鬆自在），傳達「一點也不」的強烈否定語氣。"
+        }
+    };
+
+    function generateVisuals() {
+        const word = document.getElementById("wordSelect").value;
+        const style = document.getElementById("artStyle").value;
+        const data = visualPresets[word];
+
+        document.getElementById("imgPrompt").textContent = `${data.img}, ${style} --ar 16:9`;
+        document.getElementById("vidPrompt").textContent = `${data.vid} Style: ${style}.`;
+        document.getElementById("pedagogyNote").textContent = data.tip;
+    }
+
+    function copyById(id) {
+        const text = document.getElementById(id).textContent;
+        navigator.clipboard.writeText(text).then(() => alert("已複製提示詞！"));
+    }
+
+    generateVisuals();
+</script>
+</body>
+</html>
