@@ -3,626 +3,119 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>《去世貿展覽館》華語數位互動教學網站</title>
+    <title>《去世貿展覽館》華語教學數位網站</title>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --primary: #2563eb;
-            --primary-dark: #1d4ed8;
-            --primary-light: #eff6ff;
-            --accent: #059669;
-            --accent-light: #ecfdf5;
-            --warm: #d97706;
-            --warm-light: #fffbeb;
-            --bg: #f1f5f9;
-            --card: #ffffff;
-            --text: #1e293b;
-            --muted: #64748b;
-            --border: #e2e8f0;
-        }
+        :root { --blue: #0070bd; --red: #e3002c; --green: #008659; --bg: #f1f5f9; --text: #1e293b; --muted: #64748b; }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
         body { background: var(--bg); color: var(--text); line-height: 1.6; }
-
-        /* 捷運風格色條 */
-        .mrt-bar { height: 6px; background: linear-gradient(90deg, #0070bd 33%, #e3002c 33% 66%, #008659 66%); }
-
-        /* 頂部封面與導覽列 */
+        .mrt-bar { height: 6px; background: linear-gradient(90deg, var(--blue) 33%, var(--red) 33% 66%, var(--green) 66%); }
         header {
             background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #2563eb 100%);
-            color: white;
-            padding: 2.5rem 1.5rem 1.5rem;
-            text-align: center;
+            color: white; padding: 3.5rem 1.5rem 4rem; text-align: center;
         }
-        header h1 { font-size: 2.2rem; font-weight: 900; margin-bottom: 0.4rem; }
-        header p { opacity: 0.9; font-size: 1.05rem; max-width: 680px; margin: 0 auto 1.5rem; }
-
-        /* 導覽分頁 */
-        .nav-tabs {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 0.6rem;
-            max-width: 1000px;
-            margin: 0 auto;
+        .badge { display: inline-block; background: rgba(255,255,255,0.18); padding: 0.35rem 1rem; border-radius: 999px; font-size: 0.9rem; margin-bottom: 1rem; }
+        header h1 { font-size: 2.4rem; font-weight: 900; margin-bottom: 0.6rem; }
+        header p { opacity: 0.9; max-width: 680px; margin: 0 auto 1.5rem; font-size: 1.05rem; }
+        .quick-btns { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.7rem; }
+        .q-btn { background: white; color: #1e3a8a; border: none; padding: 0.6rem 1.2rem; border-radius: 999px; font-weight: 700; cursor: pointer; font-size: 0.95rem; }
+        .q-btn:hover { background: #dbeafe; }
+        main { max-width: 1100px; margin: -2rem auto 4rem; padding: 0 1.2rem; }
+        .info-panel { background: white; border-radius: 14px; padding: 1.5rem; margin-bottom: 1.8rem; box-shadow: 0 8px 20px rgba(0,0,0,0.06); display: none; }
+        .info-panel.active { display: block; }
+        .panel-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.6rem; margin-bottom: 1rem; }
+        .close-btn { background: #e2e8f0; border: none; padding: 0.3rem 0.8rem; border-radius: 6px; cursor: pointer; font-weight: 700; }
+        .tag { display: inline-block; background: #eff6ff; color: #1d4ed8; padding: 0.4rem 0.9rem; border-radius: 8px; margin: 0.25rem; font-weight: 700; border: 1px solid #bfdbfe; }
+        .section-title { font-size: 1.35rem; font-weight: 900; margin: 2rem 0 1rem; padding-left: 0.8rem; border-left: 5px solid var(--blue); }
+        .section-title.adv { border-left-color: var(--green); }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.2rem; }
+        .card {
+            background: white; border-radius: 14px; padding: 1.5rem; border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04); display: flex; flex-direction: column; justify-content: space-between;
+            transition: transform 0.2s, box-shadow 0.2s;
         }
-        .nav-btn {
-            background: rgba(255,255,255,0.15);
-            color: white;
-            border: 1px solid rgba(255,255,255,0.3);
-            padding: 0.65rem 1.3rem;
-            border-radius: 999px;
-            font-size: 0.95rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.2s;
+        .card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0,0,0,0.09); }
+        .card-num { font-size: 0.82rem; font-weight: 700; color: var(--blue); margin-bottom: 0.3rem; }
+        .card.adv .card-num { color: var(--green); }
+        .card h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+        .card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 1.3rem; }
+        .go-btn {
+            display: block; text-align: center; background: var(--blue); color: white; text-decoration: none;
+            padding: 0.7rem; border-radius: 8px; font-weight: 700;
         }
-        .nav-btn:hover { background: rgba(255,255,255,0.28); }
-        .nav-btn.active { background: white; color: #1e3a8a; border-color: white; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
-
-        /* 主內容區 */
-        main { max-width: 1100px; margin: 2rem auto 4rem; padding: 0 1.2rem; }
-        .page-section { display: none; animation: fadeIn 0.25s ease; }
-        .page-section.active { display: block; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-
-        .panel {
-            background: var(--card);
-            border-radius: 16px;
-            padding: 1.8rem;
-            box-shadow: 0 4px 15px rgba(15,23,42,0.06);
-            border: 1px solid var(--border);
-            margin-bottom: 1.5rem;
-        }
-        .panel h2 { color: #1e3a8a; font-size: 1.4rem; margin-bottom: 0.5rem; }
-        .panel-desc { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.2rem; }
-
-        /* 通用按鈕 */
-        .btn {
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 0.6rem 1.2rem;
-            border-radius: 8px;
-            font-weight: 700;
-            cursor: pointer;
-            font-size: 0.92rem;
-            transition: 0.2s;
-        }
-        .btn:hover { background: var(--primary-dark); }
-        .btn.green { background: var(--accent); }
-        .btn.green:hover { background: #047857; }
-        .btn.orange { background: var(--warm); }
-        .btn.outline { background: white; color: var(--primary); border: 1.5px solid var(--primary); }
-        .btn.outline:hover { background: var(--primary-light); }
-
-        /* 課文對話 */
-        .dialogue-line {
-            display: flex;
-            align-items: flex-start;
-            gap: 0.8rem;
-            padding: 0.75rem 1rem;
-            border-radius: 10px;
-            margin-bottom: 0.5rem;
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-        }
-        .speaker {
-            font-weight: 900;
-            min-width: 52px;
-            padding: 0.15rem 0.5rem;
-            border-radius: 6px;
-            text-align: center;
-            font-size: 0.88rem;
-        }
-        .speaker.ry { background: #dbeafe; color: #1e40af; }
-        .speaker.at { background: #dcfce7; color: #166534; }
-        .speak-mini {
-            margin-left: auto;
-            background: none;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-            cursor: pointer;
-            padding: 0.2rem 0.5rem;
-            font-size: 0.85rem;
-        }
-        .speak-mini:hover { background: #e2e8f0; }
-
-        /* 生詞卡片 */
-        .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
-        .vocab-card {
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 1.2rem;
-            background: #f8fafc;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-        .vocab-card:hover { transform: translateY(-3px); border-color: var(--primary); background: white; box-shadow: 0 8px 16px rgba(37,99,235,0.08); }
-        .vocab-word { font-size: 1.6rem; font-weight: 900; color: #0f172a; }
-        .vocab-pinyin { color: var(--primary); font-weight: 700; font-size: 0.95rem; }
-        .vocab-pos { display: inline-block; background: #e0e7ff; color: #3730a3; font-size: 0.78rem; padding: 0.1rem 0.5rem; border-radius: 4px; margin: 0.3rem 0; }
-        .vocab-detail { font-size: 0.88rem; color: var(--muted); margin-top: 0.5rem; border-top: 1px dashed #cbd5e1; padding-top: 0.5rem; }
-
-        /* 語法卡片 */
-        .grammar-card {
-            border-left: 5px solid var(--warm);
-            background: var(--warm-light);
-            padding: 1.3rem;
-            border-radius: 10px;
-            margin-bottom: 1rem;
-        }
-        .grammar-card h3 { color: #92400e; margin-bottom: 0.4rem; }
-        .grammar-formula { display: inline-block; background: white; border: 1px solid #fcd34d; padding: 0.25rem 0.7rem; border-radius: 6px; font-weight: 700; color: #b45309; margin: 0.4rem 0; }
-
-        /* 工具切換按鈕列 */
-        .tool-selector { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.2rem; }
-        .tool-tab {
-            background: white;
-            border: 1.5px solid #cbd5e1;
-            padding: 0.55rem 0.95rem;
-            border-radius: 10px;
-            cursor: pointer;
-            font-weight: 700;
-            font-size: 0.88rem;
-            color: var(--text);
-            transition: 0.2s;
-        }
-        .tool-tab:hover { border-color: var(--primary); }
-        .tool-tab.active { background: var(--primary); color: white; border-color: var(--primary); }
-        .tool-tab.adv.active { background: var(--accent); border-color: var(--accent); }
-
-        .tool-view { display: none; }
-        .tool-view.active { display: block; }
-
-        .output-box {
-            background: #0f172a;
-            color: #e2e8f0;
-            padding: 1.2rem;
-            border-radius: 10px;
-            white-space: pre-wrap;
-            font-family: monospace;
-            font-size: 0.92rem;
-            line-height: 1.6;
-            margin-top: 1rem;
-        }
-        select, textarea, input[type="text"] {
-            width: 100%;
-            padding: 0.65rem;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            font-size: 0.95rem;
-            margin-top: 0.3rem;
-        }
-        .chip {
-            display: inline-block;
-            background: #e0e7ff;
-            color: #1e40af;
-            padding: 0.35rem 0.8rem;
-            border-radius: 999px;
-            margin: 0.2rem;
-            cursor: pointer;
-            font-size: 0.88rem;
-            user-select: none;
-        }
-        .chip.selected { background: var(--primary); color: white; }
-
-        /* 表格 */
-        table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.92rem; }
-        th, td { border: 1px solid #cbd5e1; padding: 0.65rem; text-align: left; }
-        th { background: #f8fafc; }
-
-        /* 音變方塊 */
-        .char-row { display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: center; margin: 1.2rem 0; }
-        .char-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 0.8rem 1.1rem; text-align: center; min-width: 72px; }
-        .char-box.sandhi { border: 2px solid #e11d48; background: #fff1f2; }
-        .char-box .hanzi { font-size: 1.8rem; font-weight: 900; }
-        .char-box .py { font-size: 0.85rem; font-weight: 700; color: #475569; }
-        .char-box.sandhi .py { color: #e11d48; }
-
-        /* 漢字辨析 */
-        .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
-        @media (max-width: 640px) { .compare-grid { grid-template-columns: 1fr; } }
-        .hanzi-card { border: 2px solid #cbd5e1; border-radius: 12px; padding: 1.2rem; background: #f8fafc; }
-        .hanzi-card.target { border-color: var(--accent); background: var(--accent-light); }
-        .big-char { font-size: 3rem; font-weight: 900; text-align: center; }
-
-        footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.88rem; }
+        .go-btn:hover { background: #1d4ed8; }
+        .card.adv .go-btn { background: var(--green); }
+        .card.adv .go-btn:hover { background: #047857; }
+        footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; }
     </style>
 </head>
 <body>
-
 <div class="mrt-bar"></div>
-
 <header>
-    <h1>《去世貿展覽館》華語數位教學網站</h1>
-    <p>整合「課文朗讀、12 個目標生詞、3 大語法點」與「7 大 AI 教學輔助工具」，點擊上方分頁即可立即互動操作。</p>
-    <div class="nav-tabs">
-        <button class="nav-btn active" onclick="switchPage('page-dialogue', this)">💬 課文與朗讀</button>
-        <button class="nav-btn" onclick="switchPage('page-vocab', this)">📚 12 個目標生詞</button>
-        <button class="nav-btn" onclick="switchPage('page-grammar', this)">🧩 3 大核心語法</button>
-        <button class="nav-btn" onclick="switchPage('page-tools', this)">🛠️ 7 大教學工具箱</button>
+    <div class="badge">🚇 華語文教學科技（TCSL）互動教學網站</div>
+    <h1>《去世貿展覽館》教學工具箱</h1>
+    <p>整合 7 個獨立互動式教學工具，點擊任一卡片即可直接進入操作並查看對應學習點。</p>
+    <div class="quick-btns">
+        <button class="q-btn" onclick="openPanel('p-vocab')">📚 12 個目標生詞</button>
+        <button class="q-btn" onclick="openPanel('p-grammar')">🧩 3 大核心語法</button>
+        <button class="q-btn" onclick="openPanel('p-text')">💬 完整課文</button>
     </div>
 </header>
 
 <main>
-    <!-- 分頁 1：課文與朗讀 -->
-    <section id="page-dialogue" class="page-section active">
-        <div class="panel">
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:1rem;">
-                <div>
-                    <h2>課文：《去世貿展覽館》</h2>
-                    <p class="panel-desc" style="margin-bottom:0;">點擊每一句右側的「🔊 朗讀」按鈕，或點擊下方「全課文朗讀」即可聆聽台灣華語發音。</p>
-                </div>
-                <button class="btn green" onclick="speakFullDialogue()">▶️ 全課文依序朗讀</button>
-            </div>
-            <div id="dialogueContainer"></div>
+    <div id="p-vocab" class="info-panel">
+        <div class="panel-head"><h3>📚 目標生詞（12 個）</h3><button class="close-btn" onclick="closeAll()">✕ 收起</button></div>
+        <div>
+            <span class="tag">約</span><span class="tag">電腦展</span><span class="tag">世貿展覽館</span><span class="tag">對面</span>
+            <span class="tag">直接</span><span class="tag">不必</span><span class="tag">換車</span><span class="tag">線</span>
+            <span class="tag">麻煩</span><span class="tag">一點也不</span><span class="tag">趕快</span><span class="tag">班次</span>
         </div>
-    </section>
+    </div>
+    <div id="p-grammar" class="info-panel">
+        <div class="panel-head"><h3>🧩 核心語法點（3 項）</h3><button class="close-btn" onclick="closeAll()">✕ 收起</button></div>
+        <p><strong>1. 強烈否定：一點也不……</strong>（例：一點也不麻煩，捷運比較快。）</p>
+        <p><strong>2. 建議選擇：還是……吧！</strong>（例：你還是坐捷運吧！）</p>
+        <p><strong>3. 副詞修飾：點（一點）</strong>（例：別急，走慢一點。）</p>
+    </div>
+    <div id="p-text" class="info-panel">
+        <div class="panel-head"><h3>💬 課文對話：《去世貿展覽館》</h3><button class="close-btn" onclick="closeAll()">✕ 收起</button></div>
+        <p style="line-height:1.9;">
+            <strong>如玉：</strong>安同，早！你要去哪裡？<br><strong>安同：</strong>早！我約了朋友一起去看電影，你呢？<br>
+            <strong>如玉：</strong>我要去看電腦展。<br><strong>安同：</strong>你去哪裡看電腦展？<br>
+            <strong>如玉：</strong>世貿展覽館，我現在要去對面坐公車。<br><strong>安同：</strong>那裡離台北101不遠，妳怎麼不坐捷運呢？<br>
+            <strong>如玉：</strong>朋友告訴我公車直接到展覽館，不必換車。<br><strong>安同：</strong>坐捷運也很方便。妳先坐2號線到台北車站，再換車到展覽館。<br>
+            <strong>如玉：</strong>聽起來坐捷運比較麻煩。<br><strong>安同：</strong>一點也不麻煩，捷運比較快，坐公車要花一個多小時。你還是坐捷運吧！<br>
+            <strong>如玉：</strong>捷運站遠嗎？<br><strong>安同：</strong>捷運站就在前面。<br>
+            <strong>如玉：</strong>謝謝！我得趕快走了。<br><strong>安同：</strong>別急，走慢一點。捷運的班次很多。<br>
+            <strong>如玉：</strong>好，我們下禮拜見。
+        </p>
+    </div>
 
-    <!-- 分頁 2：12 個目標生詞 -->
-    <section id="page-vocab" class="page-section">
-        <div class="panel">
-            <h2>目標生詞（共 12 個）</h2>
-            <p class="panel-desc">點擊任一生詞卡片即可聆聽發音，下方提供詞性、英譯、搭配詞與生活例句。</p>
-            <div class="vocab-grid" id="vocabCards"></div>
-        </div>
-    </section>
+    <h2 class="section-title">基礎必備 5 項工具（課堂教學核心）</h2>
+    <div class="grid">
+        <div class="card"><div><div class="card-num">TOOL 01</div><h3>📊 生詞簡報製作提示詞生成器</h3><p>勾選目標生詞與簡報風格，一鍵生成可用於 Gamma / ChatGPT 的教學簡報提示詞。</p></div><a href="tool1_vocab_prompt.html" class="go-btn">進入工具 →</a></div>
+        <div class="card"><div><div class="card-num">TOOL 02</div><h3>🧩 語法點簡報製作提示詞生成器</h3><p>針對三大語法點產出「情境導入→句型公式→偏誤提醒→交際任務」簡報大綱。</p></div><a href="tool2_grammar_prompt.html" class="go-btn">進入工具 →</a></div>
+        <div class="card"><div><div class="card-num">TOOL 03</div><h3>🎨 生詞示意表徵圖／影片生成器</h3><p>將抽象方位與交通詞彙轉化為 AI 繪圖與短片腳本指令，無文字干擾更好懂。</p></div><a href="tool3_visual_prompt.html" class="go-btn">進入工具 →</a></div>
+        <div class="card"><div><div class="card-num">TOOL 04</div><h3>🔍 教材比對資料庫（TBCL 分析）</h3><p>分析課文詞彙等級分布，並附國教院華語文能力基準與語料庫查詢連結。</p></div><a href="tool4_corpus_checker.html" class="go-btn">進入工具 →</a></div>
+        <div class="card"><div><div class="card-num">TOOL 05</div><h3>📄 Information Gap 資訊差工作單</h3><p>雙人互補任務單（Student A / B），促成課堂真實溝通並支援直接列印。</p></div><a href="tool5_info_gap.html" class="go-btn">進入工具 →</a></div>
+    </div>
 
-    <!-- 分頁 3：3 大核心語法 -->
-    <section id="page-grammar" class="page-section">
-        <div class="panel">
-            <h2>核心語法點（共 3 項）</h2>
-            <p class="panel-desc">點選每一項語法的「🔊 例句發音」即可聽示範。</p>
-
-            <div class="grammar-card">
-                <h3>1. 強烈否定：一點也不……</h3>
-                <div class="grammar-formula">主語 ＋ 一點也（都）不 ＋ 形容詞 / 心理動詞</div>
-                <p><strong>語用功能：</strong>強調完全沒有某種性質（not at all）。注意「一」在三聲「點」前變讀為第四聲 <strong>yì</strong>。</p>
-                <p style="margin-top:0.4rem;"><strong>課文例句：</strong>一點也不麻煩，捷運比較快。 <button class="speak-mini" onclick="speakText('一點也不麻煩，捷運比較快。')">🔊</button></p>
-                <p><strong>延伸例句：</strong>這個電腦展一點也不遠，就在台北101旁邊。 <button class="speak-mini" onclick="speakText('這個電腦展一點也不遠，就在台北101旁邊。')">🔊</button></p>
-            </div>
-
-            <div class="grammar-card">
-                <h3>2. 建議選擇：還是……吧！</h3>
-                <div class="grammar-formula">主語 ＋ 還是 ＋ 較佳選項 ＋ 吧！</div>
-                <p><strong>語用功能：</strong>經過比較或考慮後，提出較好的建議（had better / might as well），句尾「吧」用來緩和語氣。</p>
-                <p style="margin-top:0.4rem;"><strong>課文例句：</strong>你還是坐捷運吧！ <button class="speak-mini" onclick="speakText('你還是坐捷運吧！')">🔊</button></p>
-                <p><strong>延伸例句：</strong>外面班次很少，我們還是坐計程車吧！ <button class="speak-mini" onclick="speakText('外面班次很少，我們還是坐計程車吧！')">🔊</button></p>
-            </div>
-
-            <div class="grammar-card">
-                <h3>3. 副詞修飾：點（一點）</h3>
-                <div class="grammar-formula">動詞 ＋ 形容詞 ＋ 一點</div>
-                <p><strong>語用功能：</strong>用於祈使句或比較句，表示程度上的微調（a little bit more）。注意「一點」必須放在形容詞<strong>後面</strong>。</p>
-                <p style="margin-top:0.4rem;"><strong>課文例句：</strong>別急，走慢一點。 <button class="speak-mini" onclick="speakText('別急，走慢一點。')">🔊</button></p>
-                <p><strong>延伸例句：</strong>公車快開了，你趕快跑快一點！ <button class="speak-mini" onclick="speakText('公車快開了，你趕快跑快一點！')">🔊</button></p>
-            </div>
-        </div>
-    </section>
-
-    <!-- 分頁 4：7 大教學工具箱 -->
-    <section id="page-tools" class="page-section">
-        <div class="tool-selector">
-            <button class="tool-tab active" onclick="switchTool(1, this)">1. 生詞簡報提示詞</button>
-            <button class="tool-tab" onclick="switchTool(2, this)">2. 語法簡報提示詞</button>
-            <button class="tool-tab" onclick="switchTool(3, this)">3. 視覺示意圖/影片</button>
-            <button class="tool-tab" onclick="switchTool(4, this)">4. TBCL 等級比對</button>
-            <button class="tool-tab" onclick="switchTool(5, this)">5. 資訊差工作單</button>
-            <button class="tool-tab adv" onclick="switchTool(6, this)">6. 變調語流教練（自創A）</button>
-            <button class="tool-tab adv" onclick="switchTool(7, this)">7. 漢字部件辨析（自創B）</button>
-        </div>
-
-        <div class="panel">
-            <!-- Tool 1 -->
-            <div id="tool-1" class="tool-view active">
-                <h2>Tool 01｜生詞簡報製作提示詞生成器</h2>
-                <p class="panel-desc">點擊選取生詞後，一鍵產出可直接貼入 Gamma / ChatGPT 的教學簡報提示詞。</p>
-                <div id="t1-chips" style="margin-bottom:0.8rem;"></div>
-                <select id="t1-style">
-                    <option value="每頁 1 個生詞，含拼音、詞性、英譯、搭配詞與情境例句">一詞一頁完整教學簡報</option>
-                    <option value="以『搭捷運去世貿展覽館』為連續故事串聯所有生詞">情境故事串聯式簡報</option>
-                    <option value="先放提示圖片與英文，下一頁公布漢字與造句練習">互動猜詞遊戲簡報</option>
-                </select>
-                <div style="margin-top:0.8rem; display:flex; gap:8px;">
-                    <button class="btn" onclick="genT1()">✨ 生成提示詞</button>
-                    <button class="btn green" onclick="copyEl('t1-out')">📋 複製提示詞</button>
-                </div>
-                <div class="output-box" id="t1-out"></div>
-            </div>
-
-            <!-- Tool 2 -->
-            <div id="tool-2" class="tool-view">
-                <h2>Tool 02｜語法點簡報製作提示詞生成器</h2>
-                <p class="panel-desc">選擇本課語法點，自動生成 6 頁標準語法教學簡報大綱。</p>
-                <select id="t2-select" onchange="genT2()">
-                    <option value="一點也不……（強烈否定：一點也不麻煩）">強烈否定：一點也不……</option>
-                    <option value="還是……吧！（建議選擇：你還是坐捷運吧！）">建議選擇：還是……吧！</option>
-                    <option value="動詞 + 形容詞 + 一點（副詞修飾：別急，走慢一點）">副詞修飾：點（一點）</option>
-                </select>
-                <div style="margin-top:0.8rem; display:flex; gap:8px;">
-                    <button class="btn" onclick="genT2()">✨ 生成提示詞</button>
-                    <button class="btn green" onclick="copyEl('t2-out')">📋 複製提示詞</button>
-                </div>
-                <div class="output-box" id="t2-out"></div>
-            </div>
-
-            <!-- Tool 3 -->
-            <div id="tool-3" class="tool-view">
-                <h2>Tool 03｜生詞示意表徵圖／影片生成器</h2>
-                <p class="panel-desc">將抽象的方位或交通動作詞彙轉化為無文字干擾的 AI 繪圖與影片腳本提示詞。</p>
-                <select id="t3-select" onchange="genT3()">
-                    <option value="對面">對面 (opposite)</option>
-                    <option value="換車">換車 (transfer)</option>
-                    <option value="直接">直接 (directly)</option>
-                    <option value="班次">班次 (transit frequency)</option>
-                    <option value="趕快">趕快 (hurry up)</option>
-                </select>
-                <div style="margin-top:0.8rem; display:flex; gap:8px;">
-                    <button class="btn green" onclick="copyEl('t3-out')">📋 複製圖片與影片提示詞</button>
-                </div>
-                <div class="output-box" id="t3-out"></div>
-            </div>
-
-            <!-- Tool 4 -->
-            <div id="tool-4" class="tool-view">
-                <h2>Tool 04｜教材比對資料庫（TBCL 等級分析）</h2>
-                <p class="panel-desc">點擊按鈕立即分析本課詞彙難度分布，或直接前往國教院官方語料庫查詢。</p>
-                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:1rem;">
-                    <button class="btn" onclick="runTBCL()">🔍 立即分析本課詞彙等級</button>
-                    <a class="btn green" style="text-decoration:none;" href="https://coct.naer.edu.tw/TBCL/" target="_blank">🔗 前往國教院 TBCL 查詢系統</a>
-                </div>
-                <table>
-                    <thead><tr><th>詞彙</th><th>TBCL 參考等級</th><th>詞性</th><th>教學建議</th></tr></thead>
-                    <tbody id="t4-body"></tbody>
-                </table>
-            </div>
-
-            <!-- Tool 5 -->
-            <div id="tool-5" class="tool-view">
-                <h2>Tool 05｜Information Gap（資訊差）工作單生成器</h2>
-                <p class="panel-desc">自動拆分為 Student A 與 Student B 兩份互補任務單，促進真實溝通。</p>
-                <div style="display:flex; gap:8px; margin-bottom:1rem;">
-                    <button class="btn" onclick="toggleGap('A')">切換顯示 Student A（如玉）</button>
-                    <button class="btn orange" onclick="toggleGap('B')">切換顯示 Student B（安同）</button>
-                    <button class="btn outline" onclick="window.print()">🖨️ 列印</button>
-                </div>
-                <div id="t5-sheet" style="background:#f8fafc; border:2px dashed #64748b; padding:1.2rem; border-radius:10px;"></div>
-            </div>
-
-            <!-- Tool 6 -->
-            <div id="tool-6" class="tool-view">
-                <h2>Tool 06｜華語語流音變與句調視覺化教練（痛點：聽與說）</h2>
-                <p class="panel-desc">紅框自動標示「一 / 不 變調」，解決 L2 學習者連讀時的洋腔洋調。</p>
-                <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:1rem;">
-                    <button class="btn outline" onclick="renderSandhi(0)">一點也不麻煩</button>
-                    <button class="btn outline" onclick="renderSandhi(1)">不必換車</button>
-                    <button class="btn outline" onclick="renderSandhi(2)">要花一個多小時</button>
-                    <button class="btn outline" onclick="renderSandhi(3)">別急，走慢一點</button>
-                </div>
-                <div class="char-row" id="t6-chars"></div>
-                <div style="text-align:center; margin-bottom:1rem;">
-                    <button class="btn green" onclick="speakSandhi(1.0)">🔊 正常語速 (1.0x)</button>
-                    <button class="btn" onclick="speakSandhi(0.65)">🐢 慢速跟讀 (0.65x)</button>
-                </div>
-                <div id="t6-rule" style="background:#fef3c7; border-left:4px solid #d97706; padding:0.9rem; border-radius:6px;"></div>
-            </div>
-
-            <!-- Tool 7 -->
-            <div id="tool-7" class="tool-view">
-                <h2>Tool 07｜漢字部件拆解與易混淆字辨析卡（痛點：讀與寫）</h2>
-                <p class="panel-desc">透過部件口訣與即時選擇題，解決非漢字圈學生的形近字錯別字問題。</p>
-                <select id="t7-select" onchange="renderHanziPair()">
-                    <option value="0">【班】次 vs.【斑】馬線</option>
-                    <option value="1">【換】車 vs.【喚】醒</option>
-                    <option value="2">【展】覽館 vs.【屋】子</option>
-                    <option value="3">【線】路 vs.【錢】包</option>
-                </select>
-                <div class="compare-grid" id="t7-cards"></div>
-                <div style="background:#eff6ff; padding:1rem; border-radius:10px; border:1px solid #bfdbfe;">
-                    <strong id="t7-q"></strong>
-                    <div id="t7-opts" style="margin-top:0.6rem; display:flex; gap:10px;"></div>
-                    <div id="t7-fb" style="margin-top:0.5rem; font-weight:700;"></div>
-                </div>
-            </div>
-        </div>
-    </section>
+    <h2 class="section-title adv">進階決勝 2 項工具（針對 L2 學習痛點）</h2>
+    <div class="grid">
+        <div class="card adv"><div><div class="card-num">TOOL 06｜聽與說痛點</div><h3>🎧 華語語流音變與句調視覺化教練</h3><p>標示「一／不 變調」與語調階梯，內建正常與慢速台灣華語語音朗讀。</p></div><a href="tool6_tone_rhythm.html" class="go-btn">進入工具 →</a></div>
+        <div class="card adv"><div><div class="card-num">TOOL 07｜讀與寫痛點</div><h3>✍️ 漢字部件拆解與易混淆字辨析卡</h3><p>拆解形近字部件（班/斑、換/喚、展/屋、線/錢），附記憶口訣與即時測驗。</p></div><a href="tool7_character_deconstructor.html" class="go-btn">進入工具 →</a></div>
+    </div>
 </main>
 
-<footer>
-    <p>華語文教學科技課程作業 ｜ 《去世貿展覽館》單頁互動教學網站</p>
-</footer>
-
+<footer>華語文教學科技課程作業 ｜ 《去世貿展覽館》互動工具集</footer>
 <script>
-    // 頁面與工具切換
-    function switchPage(pageId, btn) {
-        document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
-        document.getElementById(pageId).classList.add('active');
-        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
+    function closeAll() { document.querySelectorAll('.info-panel').forEach(p => p.classList.remove('active')); }
+    function openPanel(id) {
+        const el = document.getElementById(id);
+        const on = el.classList.contains('active');
+        closeAll();
+        if (!on) el.classList.add('active');
     }
-    function switchTool(num, btn) {
-        document.querySelectorAll('.tool-view').forEach(v => v.classList.remove('active'));
-        document.getElementById('tool-' + num).classList.add('active');
-        document.querySelectorAll('.tool-tab').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-    }
-    function speakText(text, rate = 1.0) {
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = 'zh-TW'; u.rate = rate;
-        window.speechSynthesis.speak(u);
-    }
-    function copyEl(id) {
-        navigator.clipboard.writeText(document.getElementById(id).textContent).then(() => alert('已成功複製！'));
-    }
-
-    // 課文資料
-    const dialogue = [
-        ["如玉", "安同，早！你要去哪裡？"],
-        ["安同", "早！我約了朋友一起去看電影，你呢？"],
-        ["如玉", "我要去看電腦展。"],
-        ["安同", "你去哪裡看電腦展？"],
-        ["如玉", "世貿展覽館，我現在要去對面坐公車。"],
-        ["安同", "那裡離台北101不遠，妳怎麼不坐捷運呢？"],
-        ["如玉", "朋友告訴我公車直接到展覽館，不必換車。"],
-        ["安同", "坐捷運也很方便。妳先坐2號線到台北車站，再換車到展覽館。"],
-        ["如玉", "聽起來坐捷運比較麻煩。"],
-        ["安同", "一點也不麻煩，捷運比較快，坐公車要花一個多小時。你還是坐捷運吧！"],
-        ["如玉", "捷運站遠嗎？"],
-        ["安同", "捷運站就在前面。"],
-        ["如玉", "謝謝！我得趕快走了。"],
-        ["安同", "別急，走慢一點。捷運的班次很多。"],
-        ["如玉", "好，我們下禮拜見。"]
-    ];
-    const dBox = document.getElementById('dialogueContainer');
-    dialogue.forEach(([sp, txt]) => {
-        const cls = sp === '如玉' ? 'ry' : 'at';
-        dBox.innerHTML += `<div class="dialogue-line">
-            <span class="speaker ${cls}">${sp}</span>
-            <span>${txt}</span>
-            <button class="speak-mini" onclick="speakText('${txt}')">🔊 朗讀</button>
-        </div>`;
-    });
-    function speakFullDialogue() {
-        speakText(dialogue.map(x => x[1]).join('。'));
-    }
-
-    // 生詞資料
-    const vocabs = [
-        ["約", "yuē", "動詞", "to make an appointment", "約朋友去看電影"],
-        ["電腦展", "diànnǎozhǎn", "名詞", "computer expo", "去世貿看電腦展"],
-        ["世貿展覽館", "Shìmào Zhǎnlǎnguǎn", "專有名詞", "Taipei World Trade Center", "離台北101不遠"],
-        ["對面", "duìmiàn", "方位詞", "opposite / across", "去對面坐公車"],
-        ["直接", "zhíjiē", "副詞", "directly", "公車直接到展覽館"],
-        ["不必", "búbì", "副詞", "need not", "不必換車"],
-        ["換車", "huànchē", "離合詞", "to transfer (bus/train)", "到台北車站換車"],
-        ["線", "xiàn", "名詞", "line / route", "坐2號線"],
-        ["麻煩", "máfan", "形容詞", "troublesome", "坐捷運比較麻煩"],
-        ["一點也不", "yìdiǎn yě bù", "結構", "not at all", "一點也不麻煩"],
-        ["趕快", "gǎnkuài", "副詞", "hurry up / quickly", "我得趕快走了"],
-        ["班次", "bāncì", "名詞", "frequency / schedule", "捷運的班次很多"]
-    ];
-    const vBox = document.getElementById('vocabCards');
-    const t1Chips = document.getElementById('t1-chips');
-    vocabs.forEach(([w, py, pos, en, ex]) => {
-        vBox.innerHTML += `<div class="vocab-card" onclick="speakText('${w}。${ex}')">
-            <div style="display:flex; justify-content:space-between;">
-                <span class="vocab-word">${w}</span>
-                <span>🔊</span>
-            </div>
-            <div class="vocab-pinyin">${py}</div>
-            <span class="vocab-pos">${pos}</span>
-            <div class="vocab-detail">${en}<br>例：${ex}</div>
-        </div>`;
-        const c = document.createElement('span');
-        c.className = 'chip selected';
-        c.textContent = w;
-        c.onclick = () => c.classList.toggle('selected');
-        t1Chips.appendChild(c);
-    });
-
-    // Tool 1
-    function genT1() {
-        const sel = Array.from(document.querySelectorAll('#t1-chips .chip.selected')).map(x => x.textContent);
-        const st = document.getElementById('t1-style').value;
-        document.getElementById('t1-out').textContent = `請擔任對外華語教師，為《去世貿展覽館》製作一份生詞簡報。\n- 簡報模式：${st}\n- 目標生詞（${sel.length}個）：${sel.join('、')}\n- 每頁請包含：繁體漢字、漢語拼音、詞性、英譯、2個生活例句與 1 個 AI 繪圖指令。`;
-    }
-    genT1();
-
-    // Tool 2
-    function genT2() {
-        const g = document.getElementById('t2-select').value;
-        document.getElementById('t2-out').textContent = `請為以下華語語法點設計 6 頁教學簡報：\n【目標語法】${g}\n1. 情境導入（結合搭捷運去台北101情境）\n2. 句型公式與語用功能\n3. 變調與常見偏誤提醒（❌錯句 vs ⭕對句）\n4. 機械替換練習（搭配：對面、換車、班次）\n5. 半開放完成句子練習\n6. 雙人角色扮演交際任務`;
-    }
-    genT2();
-
-    // Tool 3
-    const t3Data = {
-        "對面": "圖片：A young woman outside a cafe pointing straight across a Taipei crosswalk to a bus stop directly opposite her, flat vector textbook illustration, no text.\n影片：5s animation with a glowing arrow crossing the zebra crossing from a convenience store to the opposite MRT entrance.",
-        "換車": "圖片：Split panel showing a passenger exiting a blue metro train and boarding a red metro train on another platform, clear arrows, no text.\n影片：6s animation following a commuter transferring from Blue Line to Red Line.",
-        "直接": "圖片：Top shows a straight green arrow from home to an exhibition center with zero stops; bottom shows a zigzag path crossed out with red X, no text.\n影片：5s motion graphic of a bus driving straight to the destination.",
-        "班次": "圖片：A Taipei MRT platform with four trains arriving one after another at short intervals, symbolizing frequent service, no text.\n影片：5s time-lapse of frequent MRT trains arriving and departing.",
-        "趕快": "圖片：A student looking at a wristwatch with surprised expression, running toward an MRT entrance with motion lines, no text.\n影片：4s shot of a student checking watch and jogging to catch a train."
-    };
-    function genT3() { document.getElementById('t3-out').textContent = t3Data[document.getElementById('t3-select').value]; }
-    genT3();
-
-    // Tool 4
-    const tbclData = [
-        ["對面", "第 2 級", "方位詞", "搭配參照物練習"],
-        ["約", "第 2 級", "動詞", "區分『約朋友』與『大約』"],
-        ["直接", "第 2 級", "副詞", "修飾動詞（直接到）"],
-        ["換車", "第 2 級", "離合詞", "常用交通核心詞"],
-        ["麻煩", "第 2 級", "形容詞", "搭配『一點也不』"],
-        ["趕快", "第 2 級", "副詞", "祈使或急迫語境"],
-        ["不必", "第 3 級", "副詞", "相當於口語『不用』"],
-        ["線", "第 3 級", "名詞", "捷運路線（2號線）"],
-        ["班次", "第 4 級", "名詞", "建議搭配時刻表實物"],
-        ["世貿展覽館", "專有名詞", "名詞", "搭配台北捷運圖教學"]
-    ];
-    function runTBCL() {
-        document.getElementById('t4-body').innerHTML = tbclData.map(r => `<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
-    }
-    runTBCL();
-
-    // Tool 5
-    function toggleGap(who) {
-        const el = document.getElementById('t5-sheet');
-        if (who === 'A') {
-            el.innerHTML = `<h3>📄 Student A 工作單（如玉）</h3>
-            <p>你想去世貿展覽館看電腦展，已知公車資訊，請詢問同學捷運怎麼坐。</p>
-            <table><tr><th>交通</th><th>地點</th><th>換車</th><th>時間/班次</th></tr>
-            <tr><td>公車</td><td>學校對面</td><td>直接到，不必換車</td><td>1個多小時</td></tr>
-            <tr><td>捷運</td><td style="background:#fef9c3">（問 B）</td><td style="background:#fef9c3">（問 B）</td><td style="background:#fef9c3">（問 B）</td></tr></table>`;
-        } else {
-            el.innerHTML = `<h3>📄 Student B 工作單（安同）</h3>
-            <p>請先問同學公車資訊，再根據以下捷運資訊給他建議（你還是坐捷運吧！）。</p>
-            <table><tr><th>交通</th><th>地點</th><th>換車</th><th>時間/班次</th></tr>
-            <tr><td>公車</td><td style="background:#fef9c3">（問 A）</td><td style="background:#fef9c3">（問 A）</td><td style="background:#fef9c3">（問 A）</td></tr>
-            <tr><td>捷運</td><td>就在前面</td><td>坐2號線到台北車站換車</td><td>20分鐘／班次多</td></tr></table>`;
-        }
-    }
-    toggleGap('A');
-
-    // Tool 6
-    const sandhiList = [
-        { chars: [["一","yì (4聲)",1],["點","diǎn (3)",0],["也","yě (3)",0],["不","bù (4)",0],["麻","má (2)",0],["煩","fan (輕)",0]], rule: "🔴 「一」在第三聲「點」前變讀為第四聲 yì！" },
-        { chars: [["不","bú (2聲)",1],["必","bì (4)",0],["換","huàn (4)",0],["車","chē (1)",0]], rule: "🔴 「不」在第四聲「必」前變讀為第二聲 bú！" },
-        { chars: [["要","yào (4)",0],["花","huā (1)",0],["一","yí (2聲)",1],["個","ge (輕)",0],["多","duō (1)",0],["小","xiǎo (3)",0],["時","shí (2)",0]], rule: "🔴 「一」在第四聲量詞「個」前變讀為第二聲 yí！" },
-        { chars: [["別","bié (2)",0],["急","jí (2)",0],["走","zǒu (3)",0],["慢","màn (4)",0],["一","yì (4聲)",1],["點","diǎn (3)",0]], rule: "🔴 「一點」的「一」在三聲前變為第四聲 yì！" }
-    ];
-    let curSandhi = 0;
-    function renderSandhi(i) {
-        curSandhi = i;
-        document.getElementById('t6-chars').innerHTML = sandhiList[i].chars.map(([c,p,s]) =>
-            `<div class="char-box ${s?'sandhi':''}"><div class="py">${p}</div><div class="hanzi">${c}</div></div>`).join('');
-        document.getElementById('t6-rule').textContent = sandhiList[i].rule;
-    }
-    function speakSandhi(rate) { speakText(sandhiList[curSandhi].chars.map(x=>x[0]).join(''), rate); }
-    renderSandhi(0);
-
-    // Tool 7
-    const hPairs = [
-        { a:["班","bān","王＋刂（刀）＋王","用刀分玉 → 分組、班次"], b:["斑","bān","王＋文＋王","有花紋 → 斑馬線"], q:"捷運的（ ）次很多。", o:["班","斑"], ans:"班" },
-        { a:["換","huàn","扌（手）＋奐","用手交換 → 換車"], b:["喚","huàn","口＋奐","用口叫人 → 呼喚"], q:"到台北車站再（ ）車。", o:["換","喚"], ans:"換" },
-        { a:["展","zhǎn","尸＋廾＋衣","把衣服攤開 → 展覽館"], b:["屋","wū","尸＋至","人到達居住 → 屋子"], q:"我要去世貿（ ）覽館。", o:["展","屋"], ans:"展" },
-        { a:["線","xiàn","糹（絲）＋泉","細長的絲 → 2號線"], b:["錢","qián","釒（金）＋戋","金屬貨幣 → 花錢"], q:"先坐捷運 2 號（ ）。", o:["線","錢"], ans:"線" }
-    ];
-    function renderHanziPair() {
-        const d = hPairs[document.getElementById('t7-select').value];
-        document.getElementById('t7-cards').innerHTML = `
-            <div class="hanzi-card target"><div class="big-char">${d.a[0]}</div><p><strong>${d.a[1]}</strong>｜部件：${d.a[2]}</p><p>${d.a[3]}</p></div>
-            <div class="hanzi-card"><div class="big-char">${d.b[0]}</div><p><strong>${d.b[1]}</strong>｜部件：${d.b[2]}</p><p>${d.b[3]}</p></div>`;
-        document.getElementById('t7-q').textContent = "測驗：" + d.q;
-        document.getElementById('t7-fb').textContent = "";
-        document.getElementById('t7-opts').innerHTML = d.o.map(x => `<button class="btn outline" onclick="checkHz('${x}','${d.ans}')">${x}</button>`).join('');
-    }
-    function checkHz(pick, ans) {
-        const fb = document.getElementById('t7-fb');
-        fb.style.color = pick === ans ? '#059669' : '#dc2626';
-        fb.textContent = pick === ans ? `⭕ 答對了！正確答案是「${ans}」。` : `❌ 再看一次部件提示喔！`;
-    }
-    renderHanziPair();
 </script>
 </body>
 </html>
