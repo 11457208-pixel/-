@@ -3,42 +3,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tool 4: 教材比對資料庫（TBCL 等級分析）</title>
+    <title>Tool 04｜教材比對資料庫（TBCL 等級分析）</title>
     <style>
-        body { font-family: "Noto Sans TC", sans-serif; background: #f1f5f9; color: #1e293b; margin: 0; padding: 20px; }
-        .container { max-width: 960px; margin: 0 auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
-        .top-nav { margin-bottom: 20px; }
-        .top-nav a { color: #2563eb; text-decoration: none; font-weight: bold; }
-        h1 { color: #1e3a8a; margin-bottom: 8px; }
-        .desc { color: #64748b; margin-bottom: 20px; }
-        textarea { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; line-height: 1.6; }
-        .btn-bar { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+        * { box-sizing: border-box; font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+        body { margin: 0; background: #f1f5f9; color: #1e293b; }
+        .mrt-bar { height: 6px; background: linear-gradient(90deg, #0070bd 33%, #e3002c 33% 66%, #008659 66%); }
+        .topbar { background: #1e3a8a; color: white; padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+        .topbar a { color: white; text-decoration: none; background: rgba(255,255,255,0.2); padding: 0.4rem 0.9rem; border-radius: 6px; font-weight: 700; }
+        .container { max-width: 960px; margin: 1.5rem auto; background: white; padding: 2rem; border-radius: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.06); }
+        textarea { width: 100%; padding: 0.8rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; line-height: 1.6; }
+        .btn-bar { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1rem 0; }
         button, .ext-link {
-            background: #2563eb; color: white; border: none; padding: 10px 18px; border-radius: 8px; font-size: 0.95rem; cursor: pointer; text-decoration: none; font-weight: bold; display: inline-block;
+            background: #0070bd; color: white; border: none; padding: 0.7rem 1.2rem; border-radius: 8px;
+            font-size: 0.95rem; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block;
         }
-        button:hover { background: #1d4ed8; }
-        .ext-link { background: #0f766e; }
-        .ext-link:hover { background: #115e59; }
-        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 20px 0; }
-        @media (max-width: 650px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
-        .stat-card { padding: 14px; border-radius: 8px; text-align: center; border: 1px solid #e2e8f0; }
-        .stat-num { font-size: 1.6rem; font-weight: bold; }
+        button:hover { background: #005a9c; }
+        .ext-link { background: #008659; }
+        .ext-link.alt { background: #4338ca; }
+        .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.8rem; margin: 1.2rem 0; }
+        @media (max-width: 650px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+        .stat { padding: 0.9rem; border-radius: 10px; text-align: center; font-weight: 700; }
+        .stat .num { font-size: 1.6rem; margin-top: 0.2rem; }
         .lv1 { background: #dcfce7; color: #166534; }
         .lv2 { background: #dbeafe; color: #1e40af; }
         .lv3 { background: #fef3c7; color: #92400e; }
         .lv4 { background: #fee2e2; color: #991b1b; }
-        table { width: 100%; border-collapse: collapse; margin-top: 16px; }
-        th, td { border: 1px solid #e2e8f0; padding: 10px; text-align: left; }
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        th, td { border: 1px solid #e2e8f0; padding: 0.7rem; text-align: left; }
         th { background: #f8fafc; }
-        .badge { padding: 3px 8px; border-radius: 12px; font-size: 0.85rem; font-weight: bold; }
+        .badge { padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.85rem; font-weight: 700; }
     </style>
 </head>
 <body>
+<div class="mrt-bar"></div>
+<div class="topbar">
+    <strong>Tool 04｜教材比對資料庫（TBCL 等級分析器）</strong>
+    <a href="index.html">← 返回首頁</a>
+</div>
 <div class="container">
-    <div class="top-nav"><a href="index.html">← 返回工具箱首頁</a></div>
-    <h1>Tool 04｜教材比對資料庫（TBCL 等級分析器）</h1>
-    <p class="desc">比對課文詞彙與《臺灣華語文能力基準》（TBCL）詞表等級，協助教師評估課文難度並串接國教院官方資料庫。</p>
-
+    <p style="color:#64748b; margin-top:0;">比對課文詞彙與《臺灣華語文能力基準》（TBCL）詞表等級，並串接國教院官方查詢系統。</p>
     <textarea id="lessonInput" rows="6">如玉：安同，早！你要去哪裡？
 安同：早！我約了朋友一起去看電影，你呢？
 如玉：我要去看電腦展。
@@ -57,25 +60,20 @@
 
     <div class="btn-bar">
         <button onclick="analyzeText()">🔍 執行 TBCL 詞彙分級比對</button>
-        <a href="https://coct.naer.edu.tw/TBCL/" target="_blank" class="ext-link">🔗 國教院 TBCL 華語文能力基準查詢</a>
-        <a href="https://coct.naer.edu.tw/" target="_blank" class="ext-link" style="background:#4338ca;">🔗 國教院臺灣華語文語料庫</a>
+        <a href="https://coct.naer.edu.tw/TBCL/" target="_blank" class="ext-link">🔗 國教院 TBCL 查詢系統</a>
+        <a href="https://coct.naer.edu.tw/" target="_blank" class="ext-link alt">🔗 國教院臺灣華語文語料庫</a>
     </div>
 
-    <div class="stats-grid">
-        <div class="stat-card lv1"><div>第 1 級（基礎入門）</div><div class="stat-num" id="c1">0</div></div>
-        <div class="stat-card lv2"><div>第 2 級（基礎進階）</div><div class="stat-num" id="c2">0</div></div>
-        <div class="stat-card lv3"><div>第 3 級（進階核心）</div><div class="stat-num" id="c3">0</div></div>
-        <div class="stat-card lv4"><div>第 4 級以上／專有名詞</div><div class="stat-num" id="c4">0</div></div>
+    <div class="stats">
+        <div class="stat lv1">第 1 級（基礎入門）<div class="num" id="c1">0</div></div>
+        <div class="stat lv2">第 2 級（基礎進階）<div class="num" id="c2">0</div></div>
+        <div class="stat lv3">第 3 級（進階核心）<div class="num" id="c3">0</div></div>
+        <div class="stat lv4">第 4 級／專有名詞<div class="num" id="c4">0</div></div>
     </div>
 
     <table>
         <thead>
-            <tr>
-                <th>目標生詞／課文重點詞</th>
-                <th>TBCL 參考等級</th>
-                <th>詞性</th>
-                <th>教學難度建議</th>
-            </tr>
+            <tr><th>詞彙</th><th>TBCL 參考等級</th><th>詞性</th><th>教學難度建議</th></tr>
         </thead>
         <tbody id="resultBody"></tbody>
     </table>
@@ -84,21 +82,21 @@
 <script>
     const tbclDict = [
         { word: "電影", level: 1, pos: "名詞", note: "第1級高頻詞，可作為舊詞複習導入" },
-        { word: "公車", level: 1, pos: "名詞", note: "第1級高頻詞，與「捷運」進行交通工具對比" },
+        { word: "公車", level: 1, pos: "名詞", note: "第1級高頻詞，與「捷運」對比" },
         { word: "捷運", level: 1, pos: "名詞", note: "第1級臺灣在地高頻詞" },
         { word: "方便", level: 1, pos: "形容詞", note: "第1級核心形容詞" },
         { word: "對面", level: 2, pos: "方位詞", note: "第2級方位詞，需搭配參照物練習" },
-        { word: "約", level: 2, pos: "動詞", note: "第2級動詞（約朋友），注意與「大約」區分" },
-        { word: "直接", level: 2, pos: "副詞", note: "第2級高頻副詞，修飾動詞「到／去」" },
-        { word: "換車", level: 2, pos: "離合詞", note: "第2級常用離合詞（換一趟車）" },
-        { word: "麻煩", level: 2, pos: "形容詞/動詞", note: "第2級核心詞，本課搭配「一點也不」" },
-        { word: "趕快", level: 2, pos: "副詞", note: "第2級副詞，多用於祈使或急迫語境" },
-        { word: "不必", level: 3, pos: "副詞", note: "第3級書面／口語通用否定副詞（=不用）" },
-        { word: "線", level: 3, pos: "名詞", note: "第3級詞彙（捷運2號線／紅線）" },
-        { word: "一點也不", level: 2, pos: "固定結構", note: "第2級核心語法結構，強烈否定" },
-        { word: "班次", level: 4, pos: "名詞", note: "第4級（或專項交通詞彙），建議以實物時刻表輔助" },
-        { word: "電腦展", level: 4, pos: "名詞組", note: "複合詞（電腦 Lv1 + 展覽 Lv3），易於構詞推導" },
-        { word: "世貿展覽館", level: 4, pos: "專有名詞", note: "台北地標專有名詞，建議搭配台北捷運路線圖教學" }
+        { word: "約", level: 2, pos: "動詞", note: "第2級動詞，注意與「大約」區分" },
+        { word: "直接", level: 2, pos: "副詞", note: "第2級副詞，修飾動詞「到／去」" },
+        { word: "換車", level: 2, pos: "離合詞", note: "第2級常用離合詞" },
+        { word: "麻煩", level: 2, pos: "形容詞", note: "第2級核心詞，搭配「一點也不」" },
+        { word: "趕快", level: 2, pos: "副詞", note: "第2級副詞，用於急迫語境" },
+        { word: "一點也不", level: 2, pos: "固定結構", note: "第2級強烈否定語法結構" },
+        { word: "不必", level: 3, pos: "副詞", note: "第3級否定副詞（=不用）" },
+        { word: "線", level: 3, pos: "名詞", note: "第3級名詞（捷運2號線）" },
+        { word: "班次", level: 4, pos: "名詞", note: "第4級交通詞彙，建議搭配時刻表輔助" },
+        { word: "電腦展", level: 4, pos: "名詞組", note: "複合詞（電腦＋展覽）" },
+        { word: "世貿展覽館", level: 4, pos: "專有名詞", note: "台北地標，建議搭配捷運圖教學" }
     ];
 
     function analyzeText() {
@@ -111,12 +109,7 @@
             if (text.includes(item.word)) {
                 counts[item.level]++;
                 const tr = document.createElement("tr");
-                tr.innerHTML = `
-                    <td><strong>${item.word}</strong></td>
-                    <td><span class="badge lv${item.level}">TBCL 第 ${item.level} 級</span></td>
-                    <td>${item.pos}</td>
-                    <td>${item.note}</td>
-                `;
+                tr.innerHTML = `<td><strong>${item.word}</strong></td><td><span class="badge lv${item.level}">TBCL 第 ${item.level} 級</span></td><td>${item.pos}</td><td>${item.note}</td>`;
                 tbody.appendChild(tr);
             }
         });
