@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tool 7: 漢字部件拆解與易混淆字辨析卡</title>
+    <style>
+        body { font-family: "Noto Sans TC", sans-serif; background: #f0fdf4; color: #1e293b; margin: 0; padding: 20px; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        .top-nav { margin-bottom: 20px; }
+        .top-nav a { color: #059669; text-decoration: none; font-weight: bold; }
+        h1 { color: #065f46; margin-bottom: 8px; }
+        .desc { color: #475569; margin-bottom: 24px; }
+        .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px; }
+        @media (max-width: 650px) { .compare-grid { grid-template-columns: 1fr; } }
+        .char-card {
+            border: 2px solid #cbd5e1; border-radius: 12px; padding: 20px; background: #f8fafc;
+        }
+        .char-card.target { border-color: #059669; background: #ecfdf5; }
+        .big-hanzi { font-size: 3.5rem; font-weight: bold; text-align: center; color: #0f172a; }
+        .radical-tag {
+            display: inline-block; background: #059669; color: white; padding: 3px 10px; border-radius: 12px; font-size: 0.85rem; margin-bottom: 8px;
+        }
+        .char-card:not(.target) .radical-tag { background: #64748b; }
+        .quiz-box {
+            background: #eff6ff; border: 1px solid #bfdbfe; padding: 20px; border-radius: 10px;
+        }
+        .quiz-options { display: flex; gap: 12px; margin-top: 12px; }
+        .opt-btn {
+            background: white; border: 2px solid #2563eb; color: #1e40af; padding: 10px 22px; border-radius: 8px; font-size: 1.2rem; font-weight: bold; cursor: pointer;
+        }
+        .opt-btn:hover { background: #dbeafe; }
+        select { padding: 10px; font-size: 1rem; border-radius: 8px; border: 1px solid #cbd5e1; margin-bottom: 20px; width: 100%; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="top-nav"><a href="index.html">← 返回工具箱首頁</a></div>
+    <h1>Tool 07｜漢字部件拆解與易混淆字辨析卡（痛點：讀與寫）</h1>
+    <p class="desc">針對非漢字圈學習者的形近字偏誤，拆解義符與聲符結構，並自動生成即時辨析練習題。</p>
+
+    <select id="pairSelect" onchange="renderPair()">
+        <option value="0">辨析組 1：【班】次 vs.【斑】馬線（部件：刀 vs. 文）</option>
+        <option value="1">辨析組 2：【換】車 vs.【喚】醒（部件：扌手 vs. 口）</option>
+        <option value="2">辨析組 3：【展】覽館 vs.【屋】子（部件：尸＋衣變形 vs. 尸＋至）</option>
+        <option value="3">辨析組 4：【線】路 vs.【錢】包（部件：糹絲 vs. 釒金）</option>
+    </select>
+
+    <div class="compare-grid" id="cardsArea"></div>
+
+    <div class="quiz-box">
+        <strong>📝 即時課堂辨析小測驗：</strong>
+        <p id="quizQuestion" style="font-size:1.1rem; margin:10px 0;"></p>
+        <div class="quiz-options" id="quizOptions"></div>
+        <p id="quizFeedback" style="font-weight:bold; margin-top:10px;"></p>
+    </div>
+</div>
+
+<script>
+    const pairs = [
+        {
+            target: { char: "班", pinyin: "bān", tag: "本課目標生字", parts: "王（玉）＋ 刂（刀）＋ 王（玉）", mnemonic: "用「刀」把玉分開 → 引申為「分組、排定次序」（如：班次、上班）。" },
+            confuse: { char: "斑", pinyin: "bān", tag: "易混淆形近字", parts: "王 ＋ 文 ＋ 王", mnemonic: "中間是「文」（花紋）→ 表示「雜色的花紋或點」（如：斑馬線）。" },
+            q: "捷運的（  ）次很多，我們不必趕時間。",
+            opts: ["班", "斑"],
+            ans: "班"
+        },
+        {
+            target: { char: "換", pinyin: "huàn", tag: "本課目標生字", parts: "扌（手部）＋ 奐", mnemonic: "用手（扌）交換物品或改變位置 → 「換車、換錢」。" },
+            confuse: { char: "喚", pinyin: "huàn", tag: "易混淆形近字", parts: "口（口部）＋ 奐", mnemonic: "用嘴巴（口）大聲叫人 → 「呼喚、喚醒」。" },
+            q: "妳先坐 2 號線到台北車站，再（  ）車到展覽館。",
+            opts: ["換", "喚"],
+            ans: "換"
+        },
+        {
+            target: { char: "展", pinyin: "zhǎn", tag: "本課目標生字", parts: "尸 ＋ 廾 ＋ 衣（下部）", mnemonic: "把衣服（衣）攤開陳列 → 「展覽館、電腦展」。" },
+            confuse: { char: "屋", pinyin: "wū", tag: "易混淆形近字", parts: "尸 ＋ 至", mnemonic: "人到達（至）居住的地方 → 「屋子、房屋」。" },
+            q: "如玉今天要去世貿（  ）覽館看電腦展。",
+            opts: ["展", "屋"],
+            ans: "展"
+        },
+        {
+            target: { char: "線", pinyin: "xiàn", tag: "本課目標生字", parts: "糹（絲部）＋ 泉", mnemonic: "細長的絲（糹）→ 引申為路線、軌道（如：捷運 2 號線）。" },
+            confuse: { char: "錢", pinyin: "qián", tag: "易混淆形近字", parts: "釒（金部）＋ 戋", mnemonic: "金屬（釒）鑄造的貨幣 → 「多少錢、花錢」。" },
+            q: "請問去台北 101 要坐捷運幾號（  ）？",
+            opts: ["線", "錢"],
+            ans: "線"
+        }
+    ];
+
+    function renderPair() {
+        const idx = document.getElementById("pairSelect").value;
+        const data = pairs[idx];
+        const area = document.getElementById("cardsArea");
+        area.innerHTML = `
+            <div class="char-card target">
+                <span class="radical-tag">${data.target.tag}</span>
+                <div class="big-hanzi">${data.target.char} <span style="font-size:1.2rem; color:#059669;">(${data.target.pinyin})</span></div>
+                <p><strong>部件拆解：</strong>${data.target.parts}</p>
+                <p><strong>記憶口訣：</strong>${data.target.mnemonic}</p>
+            </div>
+            <div class="char-card">
+                <span class="radical-tag">${data.confuse.tag}</span>
+                <div class="big-hanzi">${data.confuse.char} <span style="font-size:1.2rem; color:#64748b;">(${data.confuse.pinyin})</span></div>
+                <p><strong>部件拆解：</strong>${data.confuse.parts}</p>
+                <p><strong>記憶口訣：</strong>${data.confuse.mnemonic}</p>
+            </div>
+        `;
+
+        document.getElementById("quizQuestion").textContent = data.q;
+        document.getElementById("quizFeedback").textContent = "";
+        const optArea = document.getElementById("quizOptions");
+        optArea.innerHTML = "";
+        data.opts.forEach(opt => {
+            const btn = document.createElement("button");
+            btn.className = "opt-btn";
+            btn.textContent = opt;
+            btn.onclick = () => {
+                const fb = document.getElementById("quizFeedback");
+                if (opt === data.ans) {
+                    fb.style.color = "#059669";
+                    fb.textContent = `⭕ 答對了！正確用字是「${data.ans}」。`;
+                } else {
+                    fb.style.color = "#dc2626";
+                    fb.textContent = `❌ 再想想看偏旁部首喔！`;
+                }
+            };
+            optArea.appendChild(btn);
+        });
+    }
+
+    renderPair();
+</script>
+</body>
+</html>
