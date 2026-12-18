@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tool 1: 生詞簡報製作提示詞生成器</title>
+    <style>
+        body { font-family: "Noto Sans TC", sans-serif; background: #f1f5f9; color: #1e293b; margin: 0; padding: 20px; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        .top-nav { margin-bottom: 20px; }
+        .top-nav a { color: #2563eb; text-decoration: none; font-weight: bold; }
+        h1 { color: #1e3a8a; margin-bottom: 8px; }
+        .desc { color: #64748b; margin-bottom: 24px; }
+        .form-group { margin-bottom: 18px; }
+        label { display: block; font-weight: bold; margin-bottom: 6px; }
+        input[type="text"], textarea, select {
+            width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem;
+        }
+        .vocab-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+        .chip {
+            background: #e0e7ff; color: #1e40af; padding: 6px 12px; border-radius: 20px; cursor: pointer; font-size: 0.9rem; user-select: none; border: 1px solid #c7d2fe;
+        }
+        .chip.selected { background: #2563eb; color: white; border-color: #2563eb; }
+        .btn-group { display: flex; gap: 12px; margin-top: 20px; }
+        button {
+            background: #2563eb; color: white; border: none; padding: 12px 24px; border-radius: 8px; font-size: 1rem; cursor: pointer; font-weight: bold;
+        }
+        button:hover { background: #1d4ed8; }
+        button.copy-btn { background: #059669; }
+        button.copy-btn:hover { background: #047857; }
+        .output-box {
+            margin-top: 24px; background: #1e293b; color: #f8fafc; padding: 20px; border-radius: 8px; white-space: pre-wrap; font-family: monospace; line-height: 1.5; min-height: 180px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="top-nav"><a href="index.html">← 返回工具箱首頁</a></div>
+    <h1>Tool 01｜生詞簡報製作提示詞生成器</h1>
+    <p class="desc">點擊選取本課生詞（或自行輸入），自動產出可直接貼入 ChatGPT / Claude / Gamma 的教學簡報提示詞。</p>
+
+    <div class="form-group">
+        <label>1. 課文主題與學習者程度</label>
+        <input type="text" id="lessonTopic" value="《去世貿展覽館》（交通與方位｜CEFR A2 / TBCL 第2級）">
+    </div>
+
+    <div class="form-group">
+        <label>2. 點選本課目標生詞（點擊可切換選取狀態）</label>
+        <div class="vocab-chips" id="vocabList"></div>
+        <input type="text" id="customVocab" placeholder="也可在此補充額外生詞，以頓號分隔..." style="margin-top:10px;">
+    </div>
+
+    <div class="form-group">
+        <label>3. 選擇簡報呈現模式</label>
+        <select id="slideStyle">
+            <option value="Gamma / Canva 結構化投影片（每頁1個生詞，含圖片建議、拼音、詞性、搭配詞與生活例句）">Gamma / Canva 結構化投影片（一詞一頁完整教學）</option>
+            <option value="情境故事串聯式簡報（將所有生詞編入「搭捷運去台北101看展覽」的連續情境中）">情境故事串聯式簡報（情境脈絡導入）</option>
+            <option value="互動猜詞與造句遊戲簡報（先給圖片與英文提示，下一頁公布漢字與練習題）">互動猜詞與造句遊戲簡報（課堂暖身與複習）</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>4. 課文語境參考</label>
+        <textarea id="contextText" rows="3">如玉要去世貿展覽館看電腦展，本來想去對面坐公車（直接到、不必換車），但安同建議她坐捷運2號線到台北車站換車，因為公車要花一個多小時，捷運比較快且班次很多。</textarea>
+    </div>
+
+    <div class="btn-group">
+        <button onclick="generatePrompt()">✨ 生成簡報提示詞</button>
+        <button class="copy-btn" onclick="copyPrompt()">📋 複製提示詞</button>
+    </div>
+
+    <div class="output-box" id="output">請點擊上方「生成簡報提示詞」按鈕...</div>
+</div>
+
+<script>
+    const defaultVocab = ["約", "電腦展", "世貿展覽館", "對面", "直接", "不必", "換車", "線", "麻煩", "一點也不", "趕快", "班次"];
+    const vocabContainer = document.getElementById("vocabList");
+
+    defaultVocab.forEach(word => {
+        const span = document.createElement("span");
+        span.className = "chip selected";
+        span.textContent = word;
+        span.onclick = () => span.classList.toggle("selected");
+        vocabContainer.appendChild(span);
+    });
+
+    function generatePrompt() {
+        const topic = document.getElementById("lessonTopic").value;
+        const selected = Array.from(document.querySelectorAll(".chip.selected")).map(el => el.textContent);
+        const custom = document.getElementById("customVocab").value.trim();
+        if (custom) selected.push(custom);
+        const style = document.getElementById("slideStyle").value;
+        const context = document.getElementById("contextText").value;
+
+        const prompt = `你現在是一位資深的對外華語（TCSL）教材設計師。請為我設計一份華語生詞教學簡報大綱，可直接匯入 Gamma 或 PowerPoint 製作。
+
+【課程資訊】
+- 課文主題：${topic}
+- 簡報風格：${style}
+- 目標生詞（共 ${selected.length} 個）：${selected.join("、")}
+- 課文情境參考：${context}
+
+【每張投影片必須包含的教學要素】
+1. 標題：繁體漢字 ＋ 漢語拼音（標註聲調）＋ 詞性（如：動詞、名詞、副詞、連詞）。
+2. 英文釋義：提供精準且符合本課語境的英文翻譯。
+3. 常用搭配詞（Collocations）：列出 2-3 個最實用的詞組（例如：「換車 → 在台北車站換車」、「班次 → 班次很多」）。
+4. 情境例句：提供 2 個貼近台灣生活的例句（標註拼音與英譯），難度不超過目標程度。
+5. 視覺配圖指令（Image Prompt）：為每頁提供一段簡短的 AI 繪圖描述，方便老師快速生成示意圖。
+6. 課堂互動提問：設計 1 個簡單的師生問答（Q&A），引導學生立刻開口使用該生詞。
+
+請以清晰的 Markdown 分頁格式（--- 分隔每一頁）輸出完整內容。`;
+
+        document.getElementById("output").textContent = prompt;
+    }
+
+    function copyPrompt() {
+        const text = document.getElementById("output").textContent;
+        navigator.clipboard.writeText(text).then(() => alert("已成功複製提示詞！"));
+    }
+
+    generatePrompt();
+</script>
+</body>
+</html>
