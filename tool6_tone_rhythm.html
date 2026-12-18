@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tool 6: 華語語流音變與句調視覺化教練</title>
+    <style>
+        body { font-family: "Noto Sans TC", sans-serif; background: #ecfdf5; color: #1e293b; margin: 0; padding: 20px; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        .top-nav { margin-bottom: 20px; }
+        .top-nav a { color: #059669; text-decoration: none; font-weight: bold; }
+        h1 { color: #065f46; margin-bottom: 8px; }
+        .desc { color: #475569; margin-bottom: 24px; }
+        .sentence-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+        .tab-btn {
+            background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: bold;
+        }
+        .tab-btn.active { background: #059669; color: white; }
+        .stage {
+            background: #f8fafc; border: 2px solid #a7f3d0; border-radius: 12px; padding: 24px; text-align: center;
+        }
+        .char-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin: 20px 0; }
+        .char-box {
+            background: white; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px 16px; min-width: 75px; box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+        }
+        .char-box.sandhi { border: 2px solid #e11d48; background: #fff1f2; }
+        .pinyin { font-size: 1rem; color: #475569; margin-bottom: 4px; font-weight: bold; }
+        .sandhi .pinyin { color: #e11d48; }
+        .hanzi { font-size: 2rem; font-weight: bold; color: #0f172a; }
+        .tone-bar { height: 6px; border-radius: 3px; margin-top: 8px; background: #059669; }
+        .rule-card {
+            background: #fef3c7; border-left: 5px solid #d97706; padding: 14px; text-align: left; border-radius: 6px; margin-top: 16px;
+        }
+        .audio-btns { display: flex; justify-content: center; gap: 12px; margin-top: 20px; }
+        .play-btn { background: #059669; color: white; border: none; padding: 10px 20px; border-radius: 8px; font-size: 1rem; cursor: pointer; font-weight: bold; }
+        .play-btn.slow { background: #0284c7; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="top-nav"><a href="index.html">← 返回工具箱首頁</a></div>
+    <h1>Tool 06｜華語語流音變與句調視覺化教練（痛點：聽與說）</h1>
+    <p class="desc">針對 L2 學習者最容易讀錯的「一 / 不 變調」與「句末語氣停頓」，將抽象語音規則轉化為紅框視覺提醒與語音示範。</p>
+
+    <div class="sentence-tabs" id="tabs"></div>
+
+    <div class="stage">
+        <div id="sentenceMeaning" style="color:#64748b; font-size:1rem;"></div>
+        <div class="char-row" id="charDisplay"></div>
+        <div class="audio-btns">
+            <button class="play-btn" onclick="speakSentence(1.0)">🔊 正常語速示範 (1.0x)</button>
+            <button class="play-btn slow" onclick="speakSentence(0.65)">🐢 慢速拆解跟讀 (0.65x)</button>
+        </div>
+        <div class="rule-card" id="ruleBox"></div>
+    </div>
+</div>
+
+<script>
+    const lessons = [
+        {
+            title: "1. 一點也不麻煩",
+            en: "Not troublesome at all.",
+            chars: [
+                { c: "一", p: "yì (4聲)", sandhi: true, h: "80%" },
+                { c: "點", p: "diǎn (3聲)", sandhi: false, h: "30%" },
+                { c: "也", p: "yě (3聲)", sandhi: false, h: "30%" },
+                { c: "不", p: "bù (4聲)", sandhi: false, h: "80%" },
+                { c: "麻", p: "má (2聲)", sandhi: false, h: "65%" },
+                { c: "煩", p: "fan (輕聲)", sandhi: false, h: "20%" }
+            ],
+            rule: "🔴 變調核心：「一」本調為第一聲（yī），但在第三聲「點（diǎn）」前面必須變讀為第四聲「yì」！另外，「麻煩」的「煩」在口語中常讀輕聲。"
+        },
+        {
+            title: "2. 不必換車",
+            en: "No need to transfer.",
+            chars: [
+                { c: "不", p: "bú (2聲)", sandhi: true, h: "70%" },
+                { c: "必", p: "bì (4聲)", sandhi: false, h: "85%" },
+                { c: "換", p: "huàn (4聲)", sandhi: false, h: "85%" },
+                { c: "車", p: "chē (1聲)", sandhi: false, h: "95%" }
+            ],
+            rule: "🔴 變調核心：「不」本調為第四聲（bù），但後面遇到第四聲「必（bì）」時，必須變讀為第二聲「bú」！這是 L2 學生最常忽略的音變。"
+        },
+        {
+            title: "3. 坐公車要花一個多小時",
+            en: "Taking the bus takes over an hour.",
+            chars: [
+                { c: "坐", p: "zuò (4聲)", sandhi: false, h: "80%" },
+                { c: "公", p: "gōng (1聲)", sandhi: false, h: "95%" },
+                { c: "車", p: "chē (1聲)", sandhi: false, h: "95%" },
+                { c: "要", p: "yào (4聲)", sandhi: false, h: "80%" },
+                { c: "花", p: "huā (1聲)", sandhi: false, h: "95%" },
+                { c: "一", p: "yí (2聲)", sandhi: true, h: "70%" },
+                { c: "個", p: "ge (輕聲)", sandhi: false, h: "25%" },
+                { c: "多", p: "duō (1聲)", sandhi: false, h: "95%" },
+                { c: "小", p: "xiǎo (3聲)", sandhi: false, h: "30%" },
+                { c: "時", p: "shí (2聲)", sandhi: false, h: "70%" }
+            ],
+            rule: "🔴 變調核心：「一」在第四聲量詞「個（gè）」前面，變讀為第二聲「yí」！節奏建議分兩段停頓：「坐公車 ／ 要花一個多小時」。"
+        },
+        {
+            title: "4. 別急，走慢一點",
+            en: "Don't rush, walk a little slower.",
+            chars: [
+                { c: "別", p: "bié (2聲)", sandhi: false, h: "70%" },
+                { c: "急", p: "jí (2聲)", sandhi: false, h: "75%" },
+                { c: "，", p: "停頓", sandhi: false, h: "10%" },
+                { c: "走", p: "zǒu (3聲)", sandhi: false, h: "30%" },
+                { c: "慢", p: "màn (4聲)", sandhi: false, h: "85%" },
+                { c: "一", p: "yì (4聲)", sandhi: true, h: "80%" },
+                { c: "點", p: "diǎn (3聲)", sandhi: false, h: "30%" }
+            ],
+            rule: "🔴 語調與音變：前半句「別急」語調上揚帶安撫語氣；後半句「慢一點」的「一」同樣在三聲前變為第四聲 yì。"
+        }
+    ];
+
+    let currentIdx = 0;
+
+    function initTabs() {
+        const tabs = document.getElementById("tabs");
+        lessons.forEach((item, idx) => {
+            const btn = document.createElement("button");
+            btn.className = "tab-btn" + (idx === 0 ? " active" : "");
+            btn.textContent = item.title;
+            btn.onclick = () => {
+                document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                renderSentence(idx);
+            };
+            tabs.appendChild(btn);
+        });
+    }
+
+    function renderSentence(idx) {
+        currentIdx = idx;
+        const data = lessons[idx];
+        document.getElementById("sentenceMeaning").textContent = data.en;
+        const container = document.getElementById("charDisplay");
+        container.innerHTML = "";
+
+        data.chars.forEach(item => {
+            const div = document.createElement("div");
+            div.className = "char-box" + (item.sandhi ? " sandhi" : "");
+            div.innerHTML = `
+                <div class="pinyin">${item.p}</div>
+                <div class="hanzi">${item.c}</div>
+                <div class="tone-bar" style="width:${item.h}"></div>
+            `;
+            container.appendChild(div);
+        });
+
+        document.getElementById("ruleBox").textContent = data.rule;
+    }
+
+    function speakSentence(rate) {
+        const text = lessons[currentIdx].chars.map(x => x.c).join("");
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "zh-TW";
+        utter.rate = rate;
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(utter);
+    }
+
+    initTabs();
+    renderSentence(0);
+</script>
+</body>
+</html>
